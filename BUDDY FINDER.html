@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetHouse — Find Your New Best Friend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="PetHouse Home">
+        <span class="brand-badge" aria-hidden="true">🐾</span>
+        <span>PetHouse</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#pets">Browse Pets</a></li>
+          <li><a href="#video-spotlight">Video Clips</a></li>
+          <li><a href="#adopt">Adopt Form</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#adopt" class="btn btn-primary btn-sm">Apply to Adopt</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Loving Shelter &amp; Adoption Center</span>
+          <h1>Give a rescued pet a warm, forever home.</h1>
+          <p>
+            Meet our vet-checked dogs, cats, rabbits, and birds waiting for their
+            match. Browse photos and video clips, filter by pet type or age, and
+            submit an adoption application in minutes.
+          </p>
+          <div class="hero-cta">
+            <a href="#pets" class="btn btn-primary">Explore Pet Profiles</a>
+            <a href="#video-spotlight" class="btn btn-outline">Watch Pet Videos</a>
+          </div>
+          <div class="hero-stats" aria-label="Shelter highlights">
+            <div>
+              <span class="stat-value" id="available-count">6</span>
+              <span class="stat-label">Pets Available</span>
+            </div>
+            <div>
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Vaccinated &amp; Vet-Checked</span>
+            </div>
+            <div>
+              <span class="stat-value" id="pending-count">0</span>
+              <span class="stat-label">Applications Submitted</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured pet">
+          <img
+            src="assets/pet-buddy.jpg"
+            alt="Buddy the Golden Retriever puppy sitting on green grass"
+          />
+          <div class="hero-card-caption">
+            <div>
+              <strong>Featured: Buddy</strong>
+              <span>Golden Retriever • 6 months old</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-adopt-id="buddy"
+            >
+              Adopt Buddy
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pet Profiles & Filters -->
+    <section id="pets" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Meet Our Adoptable Pets</h2>
+            <p>
+              Switch any card between Photo and Video, or filter by pet type and age.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Filter pets">
+          <div class="filter-row">
+            <div class="type-pills" role="group" aria-label="Filter by pet type">
+              <button type="button" class="pill-btn active" data-type="all" aria-pressed="true">
+                All Pets
+              </button>
+              <button type="button" class="pill-btn" data-type="dog" aria-pressed="false">
+                Dogs
+              </button>
+              <button type="button" class="pill-btn" data-type="cat" aria-pressed="false">
+                Cats
+              </button>
+              <button type="button" class="pill-btn" data-type="rabbit" aria-pressed="false">
+                Rabbits
+              </button>
+              <button type="button" class="pill-btn" data-type="bird" aria-pressed="false">
+                Birds
+              </button>
+            </div>
+
+            <div class="filter-inputs">
+              <div class="filter-field">
+                <label for="age-filter">Age Group</label>
+                <select id="age-filter" class="filter-control">
+                  <option value="all">All Ages</option>
+                  <option value="young">Young (Under 1 yr)</option>
+                  <option value="adult">Adult (1–5 yrs)</option>
+                  <option value="senior">Senior (5+ yrs)</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label for="search-input">Search</label>
+                <input
+                  id="search-input"
+                  class="filter-control"
+                  type="search"
+                  placeholder="Name or breed..."
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="results-count" aria-live="polite">Showing 6 of 6 pets</span>
+            <button type="button" id="reset-filters" class="btn btn-outline btn-sm">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div id="pets-grid" class="pets-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No matching pets found</h3>
+          <p>Try selecting another type, age group, or clearing your search.</p>
+          <button type="button" id="empty-reset-btn" class="btn btn-primary btn-sm">
+            Show All Pets
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Spotlight -->
+    <section id="video-spotlight" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Pet Video Spotlight</h2>
+            <p>
+              Watch short video introductions to see each pet's personality in motion.
+            </p>
+          </div>
+        </div>
+
+        <div id="video-grid" class="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- Adoption Application Form -->
+    <section id="adopt" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Adoption Application</h2>
+            <p>
+              Complete the form below. Every field is checked before submission to
+              ensure a safe match.
+            </p>
+          </div>
+        </div>
+
+        <div class="adopt-layout">
+          <aside class="adopt-info-card">
+            <h3>How Adoption Works</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Pick Your Companion</strong>
+                  <div class="pet-meta">Choose an available pet from the profiles above.</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Submit Your Details</strong>
+                  <div class="pet-meta">Applicants must be 18+ with valid contact info.</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Meet &amp; Greet</strong>
+                  <div class="pet-meta">Our team schedules a shelter visit within 24 hours.</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div>
+                  <strong>Welcome Home</strong>
+                  <div class="pet-meta">Finalize paperwork and bring your new friend home.</div>
+                </div>
+              </li>
+            </ol>
+
+            <div id="selected-pet-preview" class="selected-pet-preview" hidden>
+              <img id="preview-img" src="" alt="" />
+              <div>
+                <strong id="preview-name"></strong>
+                <span id="preview-details"></span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="adopt-form-card">
+            <div
+              id="form-feedback"
+              class="form-feedback"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            ></div>
+
+            <form id="adoption-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group full" data-field="pet-select">
+                  <label for="pet-select">
+                    Pet to Adopt <span class="required-star">*</span>
+                  </label>
+                  <select id="pet-select" name="petId" required>
+                    <option value="">-- Select an available pet --</option>
+                  </select>
+                  <p class="error-message" id="error-pet-select"></p>
+                </div>
+
+                <div class="form-group" data-field="full-name">
+                  <label for="full-name">
+                    Full Name <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="full-name"
+                    name="fullName"
+                    type="text"
+                    placeholder="e.g. Priya Sharma"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="error-message" id="error-full-name"></p>
+                </div>
+
+                <div class="form-group" data-field="applicant-age">
+                  <label for="applicant-age">
+                    Your Age (18+) <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="applicant-age"
+                    name="age"
+                    type="number"
+                    min="18"
+                    max="110"
+                    placeholder="e.g. 26"
+                    required
+                  />
+                  <p class="error-message" id="error-applicant-age"></p>
+                </div>
+
+                <div class="form-group" data-field="email">
+                  <label for="email">
+                    Email Address <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <p class="error-message" id="error-email"></p>
+                </div>
+
+                <div class="form-group" data-field="phone">
+                  <label for="phone">
+                    Phone Number <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="e.g. +1 555 234 5678"
+                    autocomplete="tel"
+                    required
+                  />
+                  <p class="error-message" id="error-phone"></p>
+                </div>
+
+                <div class="form-group full" data-field="address">
+                  <label for="address">
+                    Home Address <span class="required-star">*</span>
+                  </label>
+                  <input
+                    id="address"
+                    name="address"
+                    type="text"
+                    placeholder="Street, City, Postal Code"
+                    autocomplete="street-address"
+                    required
+                  />
+                  <p class="error-message" id="error-address"></p>
+                </div>
+
+                <div class="form-group full" data-field="housing">
+                  <label for="housing">
+                    Housing Type <span class="required-star">*</span>
+                  </label>
+                  <select id="housing" name="housing" required>
+                    <option value="">-- Select your housing --</option>
+                    <option value="house-yard">House with Fenced Yard</option>
+                    <option value="apartment">Pet-Friendly Apartment</option>
+                    <option value="condo">Condo / Townhouse</option>
+                    <option value="farm">Rural / Farm Property</option>
+                  </select>
+                  <p class="error-message" id="error-housing"></p>
+                </div>
+
+                <div class="form-group full" data-field="reason">
+                  <label for="reason">
+                    Why do you want to adopt &amp; how will you care for this pet?
+                    <span class="required-star">*</span>
+                  </label>
+                  <textarea
+                    id="reason"
+                    name="reason"
+                    rows="3"
+                    placeholder="Tell us about your daily routine, pet experience, and living space (min 20 characters)..."
+                    required
+                  ></textarea>
+                  <p class="error-message" id="error-reason"></p>
+                </div>
+
+                <div class="form-group full" data-field="agree">
+                  <label class="checkbox-label" for="agree">
+                    <input id="agree" name="agree" type="checkbox" required />
+                    <span>
+                      I confirm all details above are accurate and I agree to provide
+                      proper veterinary care, shelter, and love.
+                      <span class="required-star">*</span>
+                    </span>
+                  </label>
+                  <p class="error-message" id="error-agree"></p>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                Submit Adoption Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pet Profile Modal -->
+  <div
+    id="pet-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close profile">
+        &times;
+      </button>
+      <h2 id="modal-title" style="margin-top: 0;"></h2>
+      <p id="modal-subtitle" class="pet-meta"></p>
+
+      <div class="modal-media-grid">
+        <div class="modal-media-box">
+          <img id="modal-img" src="" alt="" />
+          <div class="modal-media-caption">Profile Photo (&lt;img&gt;)</div>
+        </div>
+        <div class="modal-media-box">
+          <video id="modal-video" controls muted loop playsinline preload="metadata"></video>
+          <div class="modal-media-caption">Video Clip (&lt;video&gt;)</div>
+        </div>
+      </div>
+
+      <p id="modal-bio"></p>
+      <div id="modal-traits" class="trait-list"></div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" id="modal-adopt-btn" class="btn btn-primary">
+          Adopt This Pet
+        </button>
+        <button type="button" id="modal-close-btn" class="btn btn-outline">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>PetHouse</strong> — Built with HTML, CSS &amp; JavaScript for loving pet adoptions.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
